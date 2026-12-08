@@ -1,0 +1,36 @@
+name: webflow
+display_name: "Webflow"
+version: 1.0.0
+description: "Platform additions for Webflow sites"
+
+detection:
+  html_markers: ["assets.website-files.com", "data-wf-page", "data-wf-site", "webflow.js", "d3e54v103j8qbb.cloudfront.net"]
+  confidence_rule: "high when >=2 markers match; confirm with the Webflow MCP or admin login"
+
+mcp:
+  server: "https://mcp.webflow.com/mcp"
+  eu_server: "https://mcp.eu.webflow.com/mcp"
+  transports: ["http"]
+  auth: "OAuth (one workspace per authorization)"
+  read_tools: ["pages", "CMS items", "assets", "forms", "sitemap inclusion", "SEO meta/OG", "content audits", "Analyze", "Optimize", "AEO"]
+  write_tools: ["create/update pages", "create/update CMS items", "publish", "update SEO fields", "delete"]
+
+extra_skills: [seo-technical, seo-schema, geo-audit]
+extra_checks:
+  - "Page SEO title/description/Open Graph across templates"
+  - "Sitemap inclusion for pages and CMS items"
+  - "Broken links and missing alt text (content audits)"
+  - "CMS collection structure and item URLs"
+  - "Custom code and registered scripts"
+  - "Analyze traffic (if the add-on is enabled), AEO data"
+  - "Redirects for renamed pages/CMS items"
+extra_sections: ["Webflow platform settings", "CMS and AEO"]
+extra_tasks:
+  - "Bulk-fix missing meta descriptions"
+  - "Exclude no-value pages from the sitemap"
+  - "Repair broken links and alt text"
+extra_measurement:
+  - "sessions and top pages (Webflow Analyze, paid add-on)"
+  - "AEO visibility (Webflow AEO data)"
+
+notes: "The MCP cannot create new sites. Analyze/Optimize need paid add-ons - mark NOT AVAILABLE otherwise. Writes are gated."
